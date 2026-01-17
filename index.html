@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="英语口语对练 - 基于 AI 的智能英语学习助手，支持语音识别和发音评估">
+  <title>英语口语对练 | SpeakMate</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- 顶部统计栏 -->
+    <header class="stats-bar">
+      <div class="stats-item">
+        <span class="stats-icon">💬</span>
+        <span class="stats-label">对话</span>
+        <span class="stats-value" id="conversationCount">0</span>
+      </div>
+      <div class="stats-item">
+        <span class="stats-icon">⏱️</span>
+        <span class="stats-label">时长</span>
+        <span class="stats-value" id="practiceTime">0分钟</span>
+      </div>
+      <div class="stats-item">
+        <span class="stats-icon">🔥</span>
+        <span class="stats-label">连续</span>
+        <span class="stats-value" id="streak">0天</span>
+      </div>
+      <div class="stats-item">
+        <span class="stats-icon">📊</span>
+        <span class="stats-label">评分</span>
+        <span class="stats-value" id="avgScore">-</span>
+      </div>
+    </header>
+
+    <!-- 对话区域 -->
+    <main class="chat-area">
+      <div class="messages" id="messages">
+        <!-- 欢迎消息 -->
+        <div class="message ai-message">
+          <div class="message-avatar">🤖</div>
+          <div class="message-content">
+            <div class="message-text">
+              你好！我是 SpeakMate，你的英语口语教练。👋<br><br>
+              我可以帮你：<br>
+              • 练习英语对话<br>
+              • 纠正语法错误<br>
+              • 评估你的发音<br><br>
+              你可以通过<strong>语音</strong>或<strong>文字</strong>和我对话。让我们开始吧！<br><br>
+              <strong>先告诉我：你今天想聊什么话题？</strong>
+            </div>
+            <div class="message-time">刚刚</div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 输入区域 -->
+    <footer class="input-area">
+      <div class="input-container">
+        <!-- 语音按钮 -->
+        <button id="voiceBtn" class="voice-btn" title="按住说话">
+          <span class="voice-icon">🎤</span>
+          <span class="voice-text">按住说话</span>
+        </button>
+
+        <!-- 文字输入 -->
+        <input
+          type="text"
+          id="textInput"
+          class="text-input"
+          placeholder="或输入文字..."
+          autocomplete="off"
+        >
+
+        <!-- 发送按钮 -->
+        <button id="sendBtn" class="send-btn" title="发送">
+          <span>发送</span>
+        </button>
+      </div>
+
+      <!-- 发音评分显示 -->
+      <div id="pronunciationScore" class="pronunciation-score hidden">
+        <div class="score-bar">
+          <div class="score-fill" id="scoreFill"></div>
+        </div>
+        <div class="score-text">
+          发音清晰度: <span id="scoreValue">0</span>%
+        </div>
+      </div>
+    </footer>
+
+    <!-- 加载提示 -->
+    <div id="loadingIndicator" class="loading-indicator hidden">
+      <div class="loading-spinner"></div>
+      <span>AI 正在思考...</span>
+    </div>
+
+    <!-- 设置面板 -->
+    <div id="settingsPanel" class="settings-panel hidden">
+      <div class="settings-content">
+        <h3>设置</h3>
+        <div class="setting-item">
+          <label for="apiKeyInput">智谱 AI API Key</label>
+          <input
+            type="password"
+            id="apiKeyInput"
+            class="api-key-input"
+            placeholder="输入你的 API Key"
+          >
+          <button id="saveApiKey" class="btn btn-primary">保存</button>
+        </div>
+        <div class="setting-item">
+          <button id="clearHistory" class="btn btn-secondary">清除历史记录</button>
+        </div>
+        <div class="setting-item">
+          <button id="exportData" class="btn btn-secondary">导出学习数据</button>
+        </div>
+        <button id="closeSettings" class="btn btn-close">关闭</button>
+      </div>
+    </div>
+
+    <!-- 设置按钮 -->
+    <button id="settingsBtn" class="settings-btn" title="设置">⚙️</button>
+  </div>
+
+  <!-- TTS 设置 -->
+  <div class="tts-toggle">
+    <label class="switch">
+      <input type="checkbox" id="ttsEnabled" checked>
+      <span class="slider"></span>
+    </label>
+    <span class="tts-label">🔊 朗读回复</span>
+  </div>
+
+  <!-- 脚本加载顺序很重要 -->
+  <script src="js/storage.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/tts.js"></script>
+  <script src="js/glm-api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
